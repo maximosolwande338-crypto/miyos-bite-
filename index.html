@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miyo's Bite | Food Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h2 class="logo">Miyo's Bite<span>.</span></h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="order-btn" onclick="viewCart()">
+  🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-heading">
+    <h2>Your Shopping Cart</h2>
+    <button onclick="closeCart()">✕</button>
+  </div>
+
+  <div id="cart-items">
+    <p>Your cart is empty.</p>
+  </div>
+
+  <div class="cart-total">
+    <div class="price-summary">
+  <p>Subtotal: KSh <span id="cart-subtotal">0</span></p>
+  <p>Delivery: KSh <span id="delivery-fee">100</span></p>
+  <h3>Total: KSh <span id="cart-total">100</span></h3>
+    </div>
+    <button onclick="checkout()">Checkout on WhatsApp</button>
+  </div>
+</div>
+
+<div class="checkout-form">
+  <h3>Delivery Details</h3>
+
+  <input
+    type="text"
+    id="customer-name"
+    placeholder="Your full name"
+  >
+
+  <input
+    type="tel"
+    id="customer-phone"
+    placeholder="Your phone number"
+  >
+
+  <input
+    type="text"
+    id="customer-location"
+    placeholder="Your delivery location"
+  >
+
+  <textarea
+    id="customer-notes"
+    placeholder="Additional instructions (optional)"
+  ></textarea>
+
+  <button onclick="checkout()">
+    Confirm Order on WhatsApp
+  </button>
+</div>
+
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-heading">
+    <h2>Your Shopping Cart</h2>
+    <button onclick="closeCart()">✕</button>
+  </div>
+
+  <div id="cart-items">
+    <p>Your cart is empty.</p>
+  </div>
+
+  <div class="cart-total">
+    <h3>Total: KSh <span id="cart-total">0</span></h3>
+    <button onclick="checkout()">Checkout on WhatsApp</button>
+  </div>
+</div>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="tag">FRESH • DELICIOUS • MADE WITH LOVE</p>
+      <h1>Good Food.<br>Good Mood.</h1>
+      <p>Discover delicious meals made fresh for every moment. Welcome to Miyo's Bite!</p>
+      <a href="#menu" class="main-btn">Explore Our Menu →</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900" alt="Fresh delicious food">
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <p class="tag">OUR SELECTION</p>
+    <h2>Explore Our Menu</h2>
+    <p>Fresh flavours, delicious choices.</p>
+
+<div class="menu-tools">
+  <input
+    type="search"
+    id="product-search"
+    placeholder="Search for food..."
+    oninput="filterProducts()"
+  >
+
+  <div class="categories">
+    <button onclick="filterCategory('all')">All</button>
+    <button onclick="filterCategory('burger')">Burgers</button>
+    <button onclick="filterCategory('pizza')">Pizza</button>
+    <button onclick="filterCategory('healthy')">Healthy</button>
+  </div>
+</div>
+
+    
+<div class="products">
+
+ <div class="product">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+        <h3>Classic Burger</h3>
+        <p>Fresh and delicious burger.</p>
+        <h4>KSh 350</h4>
+        <button onclick="addToCart('Classic Burger',350)">Add to Cart</button>
+ </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Milk shake">
+    <h3>Cheese Pizza</h3>
+    <p>Delicious cheesy pizza.</p>
+    <h4>KSh 800</h4>
+    <button onclick="addToCart('Cheese Pizza',800)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Salad">
+    <h3>Fresh Salad</h3>9
+    <p>Fresh and tasty salad.</p>
+    <h4>KSh 300</h4>
+    <button onclick="addToCart('Fresh Salad',300)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600" alt="Noodles">
+    <h3>Chicken Noodles</h3>
+    <p>Hot and tasty noodles.</p>
+    <h4>KSh 450</h4>
+    <button onclick="addToCart('Chicken Noodles',450)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Rice meal">
+    <h3>Rice Bowl</h3>
+    <p>A delicious rice meal.</p>
+    <h4>KSh 400</h4>
+    <button onclick="addToCart('Rice Bowl',400)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600" alt="Healthy meal">
+    <h3>Healthy Meal</h3>
+    <p>A fresh and tasty meal.</p>
+    <h4>KSh 500</h4>
+    <button onclick="addToCart('Healthy Meal',500)">Add to Cart</button>
+  </div>
+
+</div>
+
+  </section>
+
+  
+<section class="about" id="about">
+  <div class="about-content">
+    <p class="tag">OUR STORY</p>
+    <h2>Welcome to Miyo's Bite</h2>
+
+    <p>
+      At Miyo's Bite, we believe good food brings
+      people together. Our goal is to make ordering
+      delicious food simple, enjoyable and convenient.
+    </p>
+
+    <p>
+      Discover your favourites, place your order
+      and enjoy every bite!
+    </p>
+
+    <a href="#menu" class="main-btn">
+      Explore Our Menu
+    </a>
+  </div>
+</section>
+
+
+  <section class="contact" id="contact">
+  <h2>Ready to Order?</h2>
+  <p>Fresh food is just a message away!</p>
+  <button class="main-btn" onclick="checkout()">
+    Order on WhatsApp
+  </button>
+  </section>
+
+  <footer>
+    <p>© 2026 Miyo's Bite. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

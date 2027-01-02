@@ -22,6 +22,25 @@ header {
   top: 0;
   z-index: 10;
   box-shadow: 0 2px 12px #0000000a;
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand img {
+  width: 130px;
+  height: auto;
+}
+
+.tagline {
+  color: #FF8500;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
 }
 
 .logo {
@@ -469,4 +488,40 @@ button:active {
     right: 4%;
     width: 92%;
   }
+}
+
+.logo img {
+  width: 130px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+:root {
+  --brand-black: #111111;
+  --brand-white: #FFFFFF;
+  --brand-orange: #FF8500;
+}
+
+header {
+  background: var(--brand-black);
+}
+
+.logo {
+  color: var(--brand-white);
+}
+
+.logo span {
+  color: var(--brand-orange);
+}
+
+footer {
+  background: var(--brand-black);
+  color: var(--brand-white);
+}
+
+button,
+.checkout-btn {
+  background: var(--brand-orange);
+  color: var(--brand-white);
 }
